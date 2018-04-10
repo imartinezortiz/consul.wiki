@@ -29,6 +29,9 @@ sudo sed -i '/\[base\]/aexclude=postgresql*' /etc/yum.repos.d/CentOS-Base.repo
 sudo sed -i '/\[updates\]/aexclude=postgresql*' /etc/yum.repos.d/CentOS-Base.repo
 sudo yum install -y https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
 sudo yum install -y postgresql96-server postgresql96-devel postgresql96-contrib
+sudo /usr/sbin/update-alternatives --install /usr/bin/initdb pgsql-initdb /usr/pgsql-9.6/bin/initdb 960
+sudo /usr/sbin/update-alternatives --install /usr/bin/pg_ctl pgsql-pg_ctl /usr/pgsql-9.6/bin/pg_ctl 960
+sudo /usr/sbin/update-alternatives --install /usr/bin/pg_config pgsql-pg_config /usr/pgsql-9.6/bin/pg_config 960
 
 sudo /usr/pgsql-9.6/bin/postgresql96-setup initdb
 sudo systemctl enable postgresql-9.6.service
@@ -45,7 +48,6 @@ EOF
 curl -sL https://github.com/consul/consul/archive/v0.13.tar.gz | tar -xz
 mv consul-0.13/ consul
 cd consul
-gem install pg -v '0.21.0' -- --with-pg-config=/usr/pgsql-9.6/bin/pg_config
 curl -sL https://rpm.nodesource.com/setup_8.x | sudo bash -
 sudo yum install -y nodejs
 
